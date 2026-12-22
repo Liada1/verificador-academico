@@ -29,7 +29,10 @@ ANO_OU_SD = rf"(?:\[?{ANO}\??\]?|\[?s\.\s?d\.\]?)"
 
 _TITULO_REFERENCIAS = re.compile(
     r"^[ \t]*(?:\d+(?:\.\d+)*\.?[ \t]+)?"
-    r"(?:REFER[ÊE]NCIAS(?:[ \t]+BIBLIOGR[ÁA]FICAS)?|BIBLIOGRAFIA|REFERENCES|BIBLIOGRAPHY|OBRAS[ \t]+CITADAS)"
+    r"(?:REFER[ÊE]NCIAS(?:[ \t]+(?:E[ \t]+FONTES[ \t]+CONSULTADAS"
+    r"|BIBLIOGR[ÁA]FICAS(?:[ \t]+E[ \t]+DOCUMENTAIS)?))?"
+    r"|FONTES(?:[ \t]+CONSULTADAS)?|BIBLIOGRAFIA(?:[ \t]+CONSULTADA)?"
+    r"|REFERENCES|BIBLIOGRAPHY|OBRAS[ \t]+CITADAS)"
     r"[ \t]*:?[ \t]*$",
     re.IGNORECASE | re.MULTILINE,
 )

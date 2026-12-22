@@ -24,6 +24,38 @@ class TestSeparacao(unittest.TestCase):
     def test_sem_secao(self):
         self.assertEqual(separar_referencias("só texto")[1], "")
 
+    def test_reconhece_variantes_de_titulo(self):
+        cabecalhos = (
+            "REFERÊNCIAS E FONTES CONSULTADAS",
+            "FONTES",
+            "FONTES CONSULTADAS",
+            "REFERÊNCIAS BIBLIOGRÁFICAS E DOCUMENTAIS",
+            "BIBLIOGRAFIA CONSULTADA",
+            "REFERENCIAS",
+        )
+        corpo_esperado = "Texto do trabalho.\n\n"
+        entrada = "\nEXEMPLO, A. Obra fictícia. 2025."
+        for titulo in cabecalhos:
+            with self.subTest(titulo=titulo):
+                texto = f"{corpo_esperado}{titulo}{entrada}"
+                self.assertEqual(separar_referencias(texto), (corpo_esperado, entrada))
+
+    def test_titulo_numerado_com_dois_pontos(self):
+        texto = "Texto do trabalho.\n  4.1. Fontes\tconsultadas :\nEntrada fictícia."
+        self.assertEqual(separar_referencias(texto),
+                         ("Texto do trabalho.\n", "\nEntrada fictícia."))
+
+    def test_ignora_sumario_e_prosa(self):
+        texto = ("SUMÁRIO\nFONTES CONSULTADAS ..... 12\n"
+                 "REFERÊNCIAS BIBLIOGRÁFICAS E DOCUMENTAIS ..... 13\n"
+                 "As fontes consultadas foram selecionadas.")
+        self.assertEqual(separar_referencias(texto), (texto, ""))
+
+    def test_nao_junta_linhas_para_formar_um_titulo(self):
+        texto = "Corpo\nREFERÊNCIAS E\nFONTES CONSULTADAS\nEntrada fictícia."
+        self.assertEqual(separar_referencias(texto),
+                         ("Corpo\nREFERÊNCIAS E\n", "\nEntrada fictícia."))
+
 
 class TestCitacoes(unittest.TestCase):
     def rotulos(self, texto):
